@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASL Number Recognition - Real-time Hand Gesture Detection</title>
+    <meta name="description" content="Real-time American Sign Language number recognition using your webcam and AI-powered hand tracking">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✋ ASL Number Recognition</h1>
+            <p class="subtitle">Real-time hand gesture detection powered by AI</p>
+        </header>
+
+        <main class="main-content">
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                    <div class="camera-overlay">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-left"></div>
+                        <div class="corner bottom-right"></div>
+                    </div>
+                </div>
+
+                <div class="prediction-panel">
+                    <div class="prediction-content">
+                        <div class="prediction-label">Detected Number</div>
+                        <div id="prediction" class="prediction-number">—</div>
+                        <div class="confidence-container">
+                            <div class="confidence-label">Confidence</div>
+                            <div class="confidence-bar">
+                                <div id="confidenceBar" class="confidence-fill"></div>
+                            </div>
+                            <div id="confidenceText" class="confidence-text">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="instructions-panel">
+                <h2>📋 Instructions</h2>
+                <div class="instruction-item">
+                    <span class="step-number">1</span>
+                    <div class="step-content">
+                        <h3>Allow Camera Access</h3>
+                        <p>Click "Allow" when prompted for camera permissions</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="step-number">2</span>
+                    <div class="step-content">
+                        <h3>Position Your Hand</h3>
+                        <p>Show your hand clearly in front of the camera</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="step-number">3</span>
+                    <div class="step-content">
+                        <h3>Make ASL Numbers</h3>
+                        <p>Form numbers 0-9 using ASL hand gestures</p>
+                    </div>
+                </div>
+
+                <div class="asl-guide">
+                    <h3>ASL Numbers Guide</h3>
+                    <div class="number-grid">
+                        <div class="number-item">0️⃣ Closed fist / O-shape</div>
+                        <div class="number-item">1️⃣ Index finger up</div>
+                        <div class="number-item">2️⃣ Index + Middle up</div>
+                        <div class="number-item">3️⃣ Thumb + Index + Middle</div>
+                        <div class="number-item">4️⃣ Four fingers up</div>
+                        <div class="number-item">5️⃣ All fingers spread</div>
+                        <div class="number-item">6️⃣ Thumb + Pinky</div>
+                        <div class="number-item">7️⃣ Thumb + Ring + Pinky</div>
+                        <div class="number-item">8️⃣ Thumb + Middle + Ring + Pinky</div>
+                        <div class="number-item">9️⃣ Thumb + Index (touching)</div>
+                    </div>
+                </div>
+
+                <div class="status-indicator">
+                    <div id="status" class="status-text">Initializing...</div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
